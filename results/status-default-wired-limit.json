@@ -1,0 +1,39 @@
+{
+  "what": "Sanitized Splash /status memory plan for this serving configuration, read under the macOS default GPU wired limit",
+  "captured_utc": "2026-12-18T00:22:41Z",
+  "splash": "Splash 1.8.2",
+  "machine": {
+    "model": "MacBook Pro",
+    "chip": "Apple M5 Pro",
+    "gpu_cores": 20,
+    "memory_gb": 48,
+    "macos": "26.4"
+  },
+  "launch_flags": "--max-memory 36G --max-context 262144 --max-concurrent-requests 8 --kv-format nvfp4 --activations bf16 --persistent-cache --idle-release off",
+  "status": {
+    "vision": true,
+    "input_modalities": [
+      "text",
+      "image",
+      "pdf"
+    ],
+    "memory_plan": {
+      "budget": {
+        "hard_budget_bytes": 38654705664,
+        "fixed_runtime_bytes": 27393278976,
+        "dynamic_budget_bytes": 11261426688,
+        "kv_capacity_tokens": 1708032,
+        "kv_capacity_bytes": 10931404800,
+        "vision_weights_bytes": 901939200,
+        "maximum_batch_width": 8,
+        "concurrent_requests": 8,
+        "default_lanes_context_tokens": 0,
+        "target_weights_bytes": 23055303680,
+        "draft_weights_bytes": 406208512,
+        "lane_state_bytes": 141950976,
+        "shared_prefill_bytes": 1298382848,
+        "shared_decode_bytes": 696729600
+      }
+    }
+  }
+}

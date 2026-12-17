@@ -1,0 +1,651 @@
+{
+  "what": "sparkDash LLM benchmark of this recipe's serving configuration, with the GPU wired limit at the macOS default",
+  "window_utc": {
+    "start": "2026-12-18T00:35:58Z",
+    "end": "2026-12-18T08:27:41Z"
+  },
+  "machine": {
+    "model": "MacBook Pro",
+    "chip": "Apple M5 Pro",
+    "gpu_cores": 20,
+    "memory_gb": 48,
+    "macos": "26.4"
+  },
+  "server": {
+    "engine": "Splash 1.8.2",
+    "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+    "model_id_on_the_wire": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+    "context_cap": 262144,
+    "vision": true,
+    "launch_flags": "--max-memory 36G --max-context 262144 --max-concurrent-requests 8 --kv-format nvfp4 --activations bf16 --persistent-cache --idle-release off",
+    "gpu_wired_limit": "macOS default",
+    "state": "running with the BF16 vision projector; no other requests were active during the six decode jobs or the prefill job"
+  },
+  "harness": {
+    "tool": "sparkDash",
+    "publisher": "Mia's AI Lab",
+    "source": "https://github.com/MiaAI-Lab/sparkDash",
+    "version": "2.91.0"
+  },
+  "decode_jobs": {
+    "request": {
+      "concurrencies": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "maxTokens": 400,
+      "promptType": "prose or code",
+      "temperature": 0.7,
+      "thinking": true
+    },
+    "runs_per_prompt_type": 3,
+    "requests_per_job": "one warm-up, then waves of 1, 2, 3, 4, 5, 6 and 8 streams",
+    "ids": {
+      "prose": [
+        "35f72d35-9641-4c47-8350-97b120aa2d1a",
+        "3b1fd4aa-0f10-4681-95a5-6c4f341a21c0",
+        "e4bf2b27-7daa-471c-a65a-b49efcddd005"
+      ],
+      "code": [
+        "6a6d7fed-b253-4751-8785-81643ab96d8c",
+        "53ca09b9-59f0-4bbd-922b-dadb705453a5",
+        "85d8e013-0646-4982-91d7-b3492e05d5ed"
+      ]
+    },
+    "duration_s": {
+      "prose": [
+        39.7,
+        41.7,
+        41.2
+      ],
+      "code": [
+        31.6,
+        35.1,
+        33.4
+      ]
+    },
+    "failed_requests": 0,
+    "cancelled_requests": 0,
+    "completion_tokens_per_stream": "exactly 400 on every stream"
+  },
+  "prefill_job": {
+    "request": {
+      "contextSizes": [
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536,
+        131072,
+        260000
+      ]
+    },
+    "id": "bd893039-a5c7-4b92-83d3-9295f46d7c6a",
+    "duration_s": 357.7,
+    "streams": 1,
+    "method": "server timing",
+    "cached_tokens": 0,
+    "failed_requests": 0
+  },
+  "decode": {
+    "prose": [
+      {
+        "parallel": 1,
+        "per_stream_tok_s": {
+          "runs": [
+            129.65,
+            131.36,
+            114.31
+          ],
+          "mean": 125.1
+        },
+        "total_tok_s": {
+          "runs": [
+            129.65,
+            131.36,
+            114.31
+          ],
+          "mean": 125.1
+        },
+        "time_to_first_token_ms": {
+          "runs": [
+            50.8,
+            58.3,
+            57.7
+          ],
+          "mean": 55.6
+        },
+        "reasoning_chunks_per_stream": {
+          "min": 400,
+          "median": 400,
+          "max": 400
+        }
+      },
+      {
+        "parallel": 2,
+        "per_stream_tok_s": {
+          "runs": [
+            93.58,
+            86.47,
+            95.56
+          ],
+          "mean": 91.9
+        },
+        "total_tok_s": {
+          "runs": [
+            183.82,
+            168.35,
+            188.56
+          ],
+          "mean": 180.2
+        },
+        "time_to_first_token_ms": {
+          "runs": [
+            132.3,
+            100.9,
+            91.6
+          ],
+          "mean": 108.3
+        },
+        "reasoning_chunks_per_stream": {
+          "min": 400,
+          "median": 400,
+          "max": 400
+        }
+      },
+      {
+        "parallel": 3,
+        "per_stream_tok_s": {
+          "runs": [
+            85.26,
+            82.38,
+            83.1
+          ],
+          "mean": 83.6
+        },
+        "total_tok_s": {
+          "runs": [
+            249.42,
+            235.08,
+            222.5
+          ],
+          "mean": 235.7
+        },
+        "time_to_first_token_ms": {
+          "runs": [
+            139.8,
+            117.5,
+            109.6
+          ],
+          "mean": 122.3
+        },
+        "reasoning_chunks_per_stream": {
+          "min": 400,
+          "median": 400,
+          "max": 400
+        }
+      },
+      {
+        "parallel": 4,
+        "per_stream_tok_s": {
+          "runs": [
+            81.62,
+            77.82,
+            76.35
+          ],
+          "mean": 78.6
+        },
+        "total_tok_s": {
+          "runs": [
+            301.63,
+            279.81,
+            280.93
+          ],
+          "mean": 287.5
+        },
+        "time_to_first_token_ms": {
+          "runs": [
+            149.0,
+            162.6,
+            139.0
+          ],
+          "mean": 150.2
+        },
+        "reasoning_chunks_per_stream": {
+          "min": 400,
+          "median": 400,
+          "max": 400
+        }
+      },
+      {
+        "parallel": 5,
+        "per_stream_tok_s": {
+          "runs": [
+            64.91,
+            62.66,
+            61.76
+          ],
+          "mean": 63.1
+        },
+        "total_tok_s": {
+          "runs": [
+            306.11,
+            297.36,
+            291.42
+          ],
+          "mean": 298.3
+        },
+        "time_to_first_token_ms": {
+          "runs": [
+            186.8,
+            153.2,
+            158.9
+          ],
+          "mean": 166.3
+        },
+        "reasoning_chunks_per_stream": {
+          "min": 400,
+          "median": 400,
+          "max": 400
+        }
+      },
+      {
+        "parallel": 6,
+        "per_stream_tok_s": {
+          "runs": [
+            64.13,
+            61.5,
+            61.18
+          ],
+          "mean": 62.3
+        },
+        "total_tok_s": {
+          "runs": [
+            347.41,
+            340.92,
+            346.06
+          ],
+          "mean": 344.8
+        },
+        "time_to_first_token_ms": {
+          "runs": [
+            184.8,
+            168.1,
+            161.3
+          ],
+          "mean": 171.4
+        },
+        "reasoning_chunks_per_stream": {
+          "min": 400,
+          "median": 400,
+          "max": 400
+        }
+      },
+      {
+        "parallel": 8,
+        "per_stream_tok_s": {
+          "runs": [
+            52.92,
+            50.03,
+            54.23
+          ],
+          "mean": 52.4
+        },
+        "total_tok_s": {
+          "runs": [
+            396.29,
+            367.13,
+            402.36
+          ],
+          "mean": 388.6
+        },
+        "time_to_first_token_ms": {
+          "runs": [
+            195.6,
+            187.0,
+            185.6
+          ],
+          "mean": 189.4
+        },
+        "reasoning_chunks_per_stream": {
+          "min": 373,
+          "median": 400,
+          "max": 400
+        }
+      }
+    ],
+    "code": [
+      {
+        "parallel": 1,
+        "per_stream_tok_s": {
+          "runs": [
+            176.27,
+            146.06,
+            156.58
+          ],
+          "mean": 159.6
+        },
+        "total_tok_s": {
+          "runs": [
+            176.27,
+            146.06,
+            156.58
+          ],
+          "mean": 159.6
+        },
+        "time_to_first_token_ms": {
+          "runs": [
+            123.4,
+            50.6,
+            47.2
+          ],
+          "mean": 73.7
+        },
+        "reasoning_chunks_per_stream": {
+          "min": 400,
+          "median": 400,
+          "max": 400
+        }
+      },
+      {
+        "parallel": 2,
+        "per_stream_tok_s": {
+          "runs": [
+            151.91,
+            121.74,
+            132.12
+          ],
+          "mean": 135.3
+        },
+        "total_tok_s": {
+          "runs": [
+            243.77,
+            199.18,
+            234.69
+          ],
+          "mean": 225.9
+        },
+        "time_to_first_token_ms": {
+          "runs": [
+            108.0,
+            537.7,
+            73.2
+          ],
+          "mean": 239.7
+        },
+        "reasoning_chunks_per_stream": {
+          "min": 400,
+          "median": 400,
+          "max": 401
+        }
+      },
+      {
+        "parallel": 3,
+        "per_stream_tok_s": {
+          "runs": [
+            121.31,
+            116.7,
+            108.74
+          ],
+          "mean": 115.6
+        },
+        "total_tok_s": {
+          "runs": [
+            302.44,
+            318.3,
+            283.87
+          ],
+          "mean": 301.5
+        },
+        "time_to_first_token_ms": {
+          "runs": [
+            369.0,
+            106.6,
+            93.9
+          ],
+          "mean": 189.8
+        },
+        "reasoning_chunks_per_stream": {
+          "min": 400,
+          "median": 400,
+          "max": 400
+        }
+      },
+      {
+        "parallel": 4,
+        "per_stream_tok_s": {
+          "runs": [
+            102.67,
+            100.37,
+            100.61
+          ],
+          "mean": 101.2
+        },
+        "total_tok_s": {
+          "runs": [
+            380.68,
+            339.44,
+            360.63
+          ],
+          "mean": 360.2
+        },
+        "time_to_first_token_ms": {
+          "runs": [
+            148.4,
+            304.5,
+            107.3
+          ],
+          "mean": 186.7
+        },
+        "reasoning_chunks_per_stream": {
+          "min": 117,
+          "median": 400,
+          "max": 400
+        }
+      },
+      {
+        "parallel": 5,
+        "per_stream_tok_s": {
+          "runs": [
+            85.75,
+            80.11,
+            87.24
+          ],
+          "mean": 84.4
+        },
+        "total_tok_s": {
+          "runs": [
+            395.1,
+            362.33,
+            392.71
+          ],
+          "mean": 383.4
+        },
+        "time_to_first_token_ms": {
+          "runs": [
+            157.7,
+            114.5,
+            114.8
+          ],
+          "mean": 129.0
+        },
+        "reasoning_chunks_per_stream": {
+          "min": 400,
+          "median": 400,
+          "max": 400
+        }
+      },
+      {
+        "parallel": 6,
+        "per_stream_tok_s": {
+          "runs": [
+            87.78,
+            79.01,
+            78.85
+          ],
+          "mean": 81.9
+        },
+        "total_tok_s": {
+          "runs": [
+            440.23,
+            392.73,
+            404.61
+          ],
+          "mean": 412.5
+        },
+        "time_to_first_token_ms": {
+          "runs": [
+            266.6,
+            169.1,
+            149.0
+          ],
+          "mean": 194.9
+        },
+        "reasoning_chunks_per_stream": {
+          "min": 400,
+          "median": 400,
+          "max": 400
+        }
+      },
+      {
+        "parallel": 8,
+        "per_stream_tok_s": {
+          "runs": [
+            72.7,
+            63.79,
+            64.67
+          ],
+          "mean": 67.1
+        },
+        "total_tok_s": {
+          "runs": [
+            489.68,
+            422.64,
+            446.32
+          ],
+          "mean": 452.9
+        },
+        "time_to_first_token_ms": {
+          "runs": [
+            244.7,
+            239.8,
+            155.2
+          ],
+          "mean": 213.2
+        },
+        "reasoning_chunks_per_stream": {
+          "min": 353,
+          "median": 400,
+          "max": 400
+        }
+      }
+    ]
+  },
+  "prefill": [
+    {
+      "target_tokens": 1024,
+      "prompt_tokens": 1075,
+      "tok_s": 2874.1,
+      "time_to_first_token_s": 0.41,
+      "samples": 3,
+      "method": "server",
+      "cached_tokens": 0,
+      "low_confidence": false
+    },
+    {
+      "target_tokens": 2048,
+      "prompt_tokens": 2094,
+      "tok_s": 2965.7,
+      "time_to_first_token_s": 0.73,
+      "samples": 3,
+      "method": "server",
+      "cached_tokens": 0,
+      "low_confidence": false
+    },
+    {
+      "target_tokens": 4096,
+      "prompt_tokens": 4147,
+      "tok_s": 2954.4,
+      "time_to_first_token_s": 1.45,
+      "samples": 3,
+      "method": "server",
+      "cached_tokens": 0,
+      "low_confidence": false
+    },
+    {
+      "target_tokens": 8192,
+      "prompt_tokens": 8241,
+      "tok_s": 2865.7,
+      "time_to_first_token_s": 2.92,
+      "samples": 3,
+      "method": "server",
+      "cached_tokens": 0,
+      "low_confidence": false
+    },
+    {
+      "target_tokens": 16384,
+      "prompt_tokens": 16436,
+      "tok_s": 2747.4,
+      "time_to_first_token_s": 6.05,
+      "samples": 3,
+      "method": "server",
+      "cached_tokens": 0,
+      "low_confidence": false
+    },
+    {
+      "target_tokens": 32768,
+      "prompt_tokens": 32817,
+      "tok_s": 2608.5,
+      "time_to_first_token_s": 12.67,
+      "samples": 3,
+      "method": "server",
+      "cached_tokens": 0,
+      "low_confidence": false
+    },
+    {
+      "target_tokens": 65536,
+      "prompt_tokens": 65586,
+      "tok_s": 2495.4,
+      "time_to_first_token_s": 26.43,
+      "samples": 2,
+      "method": "server",
+      "cached_tokens": 0,
+      "low_confidence": false
+    },
+    {
+      "target_tokens": 131072,
+      "prompt_tokens": 131120,
+      "tok_s": 2364.0,
+      "time_to_first_token_s": 55.68,
+      "samples": 2,
+      "method": "server",
+      "cached_tokens": 0,
+      "low_confidence": false
+    },
+    {
+      "target_tokens": 260000,
+      "prompt_tokens": 260050,
+      "tok_s": 2207.5,
+      "time_to_first_token_s": 118.19,
+      "samples": 1,
+      "method": "server",
+      "cached_tokens": 0,
+      "low_confidence": false
+    }
+  ],
+  "definitions": "sparkDash's own computed fields, unchanged: per stream, completion tokens minus one divided by the time from the first to the last token, timed on the client; total, all tokens of a wave divided by the window from the earliest first token to the latest last token, with every stream of a wave starting together; prefill, prompt tokens divided by the server's own prompt time. Completion tokens include reasoning tokens.",
+  "known_gaps": [
+    "The sparkDash runs used temperature 0.7 and thinking on; compare only with runs at the same settings.",
+    "SparkDash reasoning_chunks_per_stream was 400 at the median for every concurrency; some individual streams ended reasoning earlier (min 373 prose at 8 streams, min 117 code at 4 streams).",
+    "The sparkDash prompt cache is not defeated between runs, so later waves may hit cached prefixes of the fixed prompts (decode streams reported 32 cached tokens).",
+    "Vision is enabled on the server, but the benchmark prompts are text only; image and PDF request latency was not benchmarked."
+  ],
+  "provenance": "Transcribed programmatically from the sparkDash 2.91.0 job history and completed prefill job on the sparkDash API; raw job records remain in sparkDash."
+}

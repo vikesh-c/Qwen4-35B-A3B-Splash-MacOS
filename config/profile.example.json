@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "profile": "qwen4-35b-a3b-splash-gguf-dflash2",
+  "operatingMode": "serial-one-model-at-a-time",
+  "host": "127.0.0.1",
+  "allowedHosts": [],
+  "port": 8000,
+  "modelId": "qwen4-35b-a3b",
+  "context": 262144,
+  "maxContext": 1048576,
+  "parallel": 8,
+  "device": "AppleSilicon",
+  "engine": {
+    "name": "Splash",
+    "testedVersion": "1.8.2",
+    "homebrewFormula": "incoai/tap/splash",
+    "requires": "macOS 26.4 or later, Apple M3 or newer",
+    "note": "Splash is the only install: Homebrew formula, its own Python. Every number in this repo is measured with the tested version."
+  },
+  "splash": {
+    "offline": true,
+    "noWebui": true,
+    "languageOnly": false,
+    "maxMemory": "36G",
+    "kvFormat": "nvfp4",
+    "activations": "bf16",
+    "persistentCache": true,
+    "idleRelease": "off",
+    "verifyRows": "auto",
+    "note": "The launch flags of record. scripts/start.sh composes `splash serve` from these values and the artifacts below. Vision is on: mmproj-BF16.gguf is loaded and --language-only is not passed. --kv-format nvfp4 is the 4-bit format Qwen4-35B-A3B was quantization-aware trained with. Measured at --max-memory 36G with vision enabled: fixed runtime 25.51 GiB, KV pool 10.18 GiB = 1,708,032 tokens, maximum_batch_width 8, default_lanes_context_tokens 0. --verify-rows auto is Splash's default and is not passed; any other value is passed as --verify-rows. The DFlash2 draft is pinned explicitly, unlike the family default, so the selection hash includes its revision."
+  },
+  "memory": {
+    "ramTierGb": 48,
+    "gpuWiredLimitMb": 0,
+    "measured": {
+      "fixedRuntimeGiB": 25.51,
+      "dynamicBudgetGiB": 10.49,
+      "kvCapacityTokens": 1708032,
+      "kvCapacityGiB": 10.18,
+      "maximumBatchWidth": 8,
+      "defaultLanesContextTokens": 0
+    },
+    "note": "48 GB is the only measured tier. The plan is Splash's `/status` memory plan at --max-memory 36G with vision enabled under the macOS default GPU wired limit (iogpu.wired_limit_mb = 0): recommended working set 37.44 GiB, automatic budget 36.44 GiB, so the explicit 36G governs. Scripts refuse less than 48 GB and warn above it."
+  },
+  "artifacts": {
+    "modelRepo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "modelVariant": "UD-Q4_K_M",
+    "modelRevision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "draftRepo": "incoai/Qwen4-35B-A3B-DFlash2",
+    "draftRevision": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+    "modelFiles": [
+      { "name": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf", "bytes": 23664328800, "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433" },
+      { "name": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf", "bytes": 11520258240, "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4" },
+      { "name": "mmproj-BF16.gguf", "bytes": 902822144, "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e" }
+    ],
+    "draftFiles": [
+      { "name": "config.json", "bytes": 2072, "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f" },
+      { "name": "model.safetensors", "bytes": 790326328, "sha256": "9b707b7f542bedc150929ccaa303f1d9a86214d9ea8dabdb24f09189373881a1" }
+    ],
+    "artifactsNote": "The two GGUF slices, the BF16 vision projector and the pinned DFlash2 draft at the pinned revisions. Splash downloads them anonymously from huggingface.co at those commits; bootstrap.sh then checks every file against its size and sha256 value, and Splash installs from the Hub cache with --offline. Model, draft and projector are Apache-2.0 upstream; this repo redistributes neither."
+  },
+  "api": {
+    "baseUrl": "http://127.0.0.1:8000/v1",
+    "apiKeyEnv": "SPLASH_API_KEY",
+    "apiKeyMustStayOutsideRepository": true
+  },
+  "capacity": {
+    "configuredContextTokens": 262144,
+    "measuredKvTokenCapacity": 1708032,
+    "largestBenchmarkPromptTokens": 260050,
+    "benchmarkRuns": 3,
+    "benchmarkCompletionTokens": 400,
+    "benchmarkConcurrency": 8,
+    "note": "The server of record caps context at 262,144 (256K) with --max-context and runs up to 8 concurrent requests. With the BF16 vision projector loaded, the KV pool at --max-memory 36G holds 1,708,032 NVFP4 tokens (10.18 GiB), and Splash reports concurrent_requests=8 and default_lanes_context_tokens=0: eight lanes did not shorten the context the plan serves. The 8-lane cap is a ceiling, not a preallocation."
+  },
+  "safety": {
+    "launchRequiresLoopback": true,
+    "launchRequiresPinnedRevisions": true,
+    "apiKeyMustStayOutsideRepository": true
+  }
+}
